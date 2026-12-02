@@ -1,0 +1,30 @@
+namespace Osysharp.RecordTimeline;
+
+/// The one row the hourly sweep runs on — made with the first line.
+public entity ActivityWatch {
+  ActivityWatchState State;
+  security {
+    allow read when ReadsActivity;
+  }
+}
+
+/// Every hour: lines older than `Keep` leave the timeline.
+public workflow ActivityClock {
+  Tracks    = ActivityWatch.State;
+  Autostart = true;
+  Initial   = Watching;
+
+  event Stop();
+
+  state Watching {
+    subscribe Stop() as Stopping {
+      Finished {
+        Within = TimeSpan.FromDays(36500);
+        Remind Tick(After = TimeSpan.FromHours(1), ThenEvery = TimeSpan.FromHours(1)) { ActivityEntry.Sweep(DurableClock.UtcNow); }
+        Unfinished { }
+      }
+    }
+    on Stopping() { goto Stopped; }
+  }
+  terminal cancel Stopped { }
+}

@@ -1,0 +1,11 @@
+namespace Osysharp.RecordTimeline;
+
+/// How the timeline is kept — `app.Activity = new ActivitySetup { Keep = TimeSpan.FromDays(90) };`.
+[AppSetting("Activity")]
+public class ActivitySetup {
+  /// How long a line stays on its record's timeline before the hourly sweep removes it. A year by default: a record's
+  /// history is read while it is worked and when it is looked back on — a renewal, an audit, last year's same complaint —
+  /// and every line goes with its record anyway. A line holds what its event carried, which can be personal: shorten
+  /// this when the app keeps records longer than their history is worth.
+  public TimeSpan Keep = TimeSpan.FromDays(365);
+}

@@ -1,0 +1,73 @@
+# restructure.plan — Osysharp.RecordTimeline
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins".
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 12 declarations: 5 given a home (1 as instance members, 1 beside their type), 0 tied, 0 with no home, 7 stay.
+# names: 2 renamed, 0 need a name, 2 keep theirs.
+
+## docs — 2 pages read, 5 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/ui/activity-kit.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/activity-kit.md:28
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/activity-kit.md:34
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/activity-kit.md:36
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/activity-kit.md:38
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/activity-kit.md:42
+# left untouched, does not parse as Osy#: README.md:13
+
+## prose that may name a moved declaration — bare words, not rewritten: read each, and rewrite the ones that mean it
+# ../../Docs/reference/ui/activity-kit.md:12: ActivityOf
+# ../../Docs/reference/ui/activity-kit.md:56: Said
+# README.md:38: Said
+# model/Activity.osy:33: Said
+
+## homes — name, kind, home, as; why; how many references name it
+ActivityOf              function  -> ActivityEntry       static              # names it most · 2 references in 2 files
+Record                  function  -> ActivityEntry       static              # pinned · used by [On] Event
+Said                    function  -> ActivityEntry       instance (x)        # first parameter · 1 reference in 1 file
+SweepActivity           function  -> ActivityEntry       static              # names it most · 1 reference in 1 file
+
+## beside — a workflow stays its own type, in its tracked entity's file
+ActivityClock           workflow  -> ActivityWatch       # it tracks ActivityWatch; a workflow stays its own type
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+ReadsActivity           policy    -> model/ReadsActivity.osy # from model/Activity.osy
+ActivitySetup           class     -> model/ActivitySetup.osy # from model/Activity.osy
+ActivityEntry           entity    -> model/ActivityEntry.osy # from model/Activity.osy
+ActivityLine            class     -> model/ActivityLine.osy  # from model/Activity.osy
+ActivityWatchState      enum      -> model/ActivityWatchState.osy # from model/Activity.osy
+ActivityWatch           entity    -> model/ActivityWatch.osy # from model/Activity.osy
+ActivityClock           workflow  -> model/ActivityWatch.osy # from model/Activity.osy
+
+## stays
+ActivityEntry           entity    # a type of its own
+ActivityLine            class     # kept a type of its own: your `keep` line
+ActivitySetup           class     # its full name is a stored key — `Osysharp.RecordTimeline.ActivitySetup.<Field>` keys the organization's policy rules and their exceptions — and no migration line renames one
+ActivityTimeline        component # a type of its own
+ActivityWatch           entity    # a type of its own
+ActivityWatchState      enum      # an enum keeps its name and place (it may type a stored field)
+ReadsActivity           policy    # a virtual or supplied policy is answered by its top-level name; it stays (design §2.3)
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads or a caller passes null, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may
+Said
+
+## pins
+pin Record -> ActivityEntry
+keep ActivityLine
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.
+ActivityOf              ActivityEntry.ActivityOf     ActivityEntry.Timeline       # needs a name: a lone preposition (`Of`); yours
+Record                  ActivityEntry.Record         ActivityEntry.Record
+Said                    x.Said                       x.Said
+SweepActivity           ActivityEntry.SweepActivity  ActivityEntry.Sweep          # yours

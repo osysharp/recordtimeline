@@ -28,7 +28,7 @@ Quote QuoteOf(string title) {
 
 List<string> SaidOn(Guid record) {
   List<string> said = [];
-  foreach (var l in ActivityOf(record)) { said.Add(l.Said + (l.From != "" ? " [" + l.From + "]" : "")); }
+  foreach (var l in ActivityEntry.Timeline(record)) { said.Add(l.Said + (l.From != "" ? " [" + l.From + "]" : "")); }
   return said;
 }
 

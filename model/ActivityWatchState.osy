@@ -1,0 +1,7 @@
+namespace Osysharp.RecordTimeline;
+
+/// Whether the hourly sweep runs. ⚠ Appended, never inserted.
+public enum ActivityWatchState {
+  [Label("Checking hourly")] Watching,
+  [Label("Stopped")] Stopped,
+}

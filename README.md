@@ -10,7 +10,7 @@ board-only deal sees nothing of its timeline. The same kit puts a ticket's histo
 order: it never knows what the record is.
 
 ```osy
-use Osysharp.RecordTimeline@0;
+use Osysharp.RecordTimeline@1;
 
 policy ReadsActivity => IsRep;                    // who reads a record's activity
 

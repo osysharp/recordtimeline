@@ -1,0 +1,12 @@
+namespace Osysharp.RecordTimeline;
+
+/// One line of a timeline, as its reader reads it.
+public class ActivityLine {
+  public Guid Id;
+  public DateTime At;
+  /// What happened, in the reader's words — "Ines accepted the quote."
+  public string Said = "";
+  /// When it happened to a record this one rolls up to: that record's line ("Quote Q-1042") and where it opens.
+  public string From = "";
+  public string FromLink = "";
+}

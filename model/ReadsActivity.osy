@@ -1,0 +1,4 @@
+namespace Osysharp.RecordTimeline;
+
+/// Who reads a record's activity. `policy ReadsActivity => IsAgent;`
+policy ReadsActivity;

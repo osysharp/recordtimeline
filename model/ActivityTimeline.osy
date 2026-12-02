@@ -12,7 +12,7 @@ public component ActivityTimeline(Guid record, int take = 50) {
   bool loaded = false;
   string problem = "";
   on mount {
-    try { lines = ActivityOf(record, take); } catch (Exception ex) { problem = ex.Message; }
+    try { lines = ActivityEntry.Timeline(record, take); } catch (Exception ex) { problem = ex.Message; }
     loaded = true;
   }
   render {
