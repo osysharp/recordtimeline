@@ -4,7 +4,7 @@
 app ActivityKitTests {
   model "model/**/*.osy";
   tests "**/*.test.osy";
-  use Osysharp.Identity@0;
+  use Osysharp.Identity@1;
   use Osysharp.RecordTimeline@1;
   use Osysharp.Workflow;
   use Osysharp.Ui;
